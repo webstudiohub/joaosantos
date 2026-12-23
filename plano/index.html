@@ -94,6 +94,16 @@ footer{font-size:12.5px;color:var(--muted);text-align:center}
 .det summary{cursor:pointer;font-size:15px;color:var(--muted);padding:6px 0}
 .det summary:hover{color:var(--ink)}
 .det .cat{margin-top:18px}
+
+.wrap{min-height:100vh;min-height:100dvh}
+body.fit{overflow:hidden}
+body.fit .wrap{height:100vh;height:100dvh;min-height:0;padding:18px 20px 14px}
+body.fit main{min-height:0;overflow-y:auto;justify-content:flex-start;padding:5dvh 0 8px}
+body.fit .prog{margin-bottom:5dvh}
+body.fit .sub{margin-bottom:20px}
+@media (max-height:720px){body.fit .q{font-size:27px}body.fit .opt{padding:11px 16px}body.fit .opts{gap:8px}body.fit .count{margin-bottom:8px}}
+@media (max-height:620px){body.fit .q{font-size:23px}body.fit .sub{display:none}body.fit .opt{padding:9px 14px}}
+footer{margin-top:auto}
 </style>
 <div class="wrap">
 <div class="top"><span class="brand">WebStudio Hub</span><span id="tag">Plano digital sob medida</span></div>
@@ -152,6 +162,7 @@ var stage=document.getElementById("stage");
 function save(){var h=window.claude&&window.claude.hot;if(h&&h.snapshot)h.snapshot(function(){return{A:A,i:i,done:done}})}
 function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
 function draw(){
+document.body.classList.add("fit");
 var q=S[i];
 stage.innerHTML="";
 var box=el("div","step");
@@ -205,6 +216,7 @@ if(u>0){var p=el("div","pr");p.appendChild(el("s","",brl(du)));p.appendChild(el(
 if(m>0){var q=el("div","pr");q.appendChild(el("s","",brl(dm)));q.appendChild(el("b","",brl(m)));q.appendChild(el("small","","por mês"));w.appendChild(q)}
 return w}
 function finish(){
+document.body.classList.remove("fit");
 done=true;save();
 var s=pts("site"),g=pts("goog"),av=pts("aval"),z=pts("zap"),inv=pts("inv");
 var k="v";
