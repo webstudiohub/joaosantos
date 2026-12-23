@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plano digital sob medida</title>
+<meta name="claude:search" content="Formulário em etapas, uma pergunta por tela, que recomenda um pacote digital para pequenos negócios: perfil do Google, site e chatbot de WhatsApp. Mostra o plano indicado, o preço e serviços avulsos, com botão para chamar no WhatsApp. Visual minimalista, também chamado de quiz de diagnóstico ou funil de vendas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Instrument+Serif&display=swap" rel="stylesheet">
+<style>
+/* layout: coluna única centrada, uma pergunta por tela, muito respiro */
+:root{--bg:#f7f8f8;--surface:#ffffff;--ink:#101418;--muted:#667078;--line:#e3e6e8;--accent:#0f5c54;--accent-soft:#e6f1ef;--on-accent:#ffffff;--danger:#b3261e;--display:"Instrument Serif",Georgia,serif;--body:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1113;--surface:#161a1d;--ink:#eef1f2;--muted:#8d979e;--line:#262c30;--accent:#5fc2b5;--accent-soft:#16302d;--on-accent:#06201c;--danger:#f2b8b5;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1113;--surface:#161a1d;--ink:#eef1f2;--muted:#8d979e;--line:#262c30;--accent:#5fc2b5;--accent-soft:#16302d;--on-accent:#06201c;--danger:#f2b8b5;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}
+h1,h2{text-wrap:balance}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.wrap{min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:28px 20px 48px}
+.top{width:100%;max-width:520px;display:flex;justify-content:space-between;align-items:center;font-size:13px;letter-spacing:.02em;color:var(--muted)}
+.brand{font-weight:600;color:var(--ink);letter-spacing:.01em}
+main{width:100%;max-width:520px;flex:1;display:flex;flex-direction:column;justify-content:center;padding:36px 0}
+.prog{height:2px;background:var(--line);margin:0 0 40px;border-radius:2px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--accent);transition:width .4s ease}
+.step{animation:in .35s ease both}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.count{font-size:13px;color:var(--muted);margin:0 0 14px;font-variant-numeric:tabular-nums}
+.q{font-family:var(--display);font-weight:400;font-size:clamp(30px,7vw,40px);line-height:1.12;letter-spacing:-.01em;margin:0 0 10px}
+.sub{color:var(--muted);font-size:15px;margin:0 0 28px}
+.q+.opts,.q+.field{margin-top:28px}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:16px 18px;background:var(--surface);border:1px solid var(--line);border-radius:12px;cursor:pointer;font-size:16px;transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--muted)}
+.opt .dot{flex:none;width:18px;height:18px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;transition:border-color .15s}
+.opt .dot::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);transform:scale(0);transition:transform .15s}
+.opt[aria-checked="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.opt[aria-checked="true"] .dot{border-color:var(--accent)}
+.opt[aria-checked="true"] .dot::after{transform:scale(1)}
+.field input{width:100%;padding:16px 18px;font:inherit;font-size:18px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.field input:focus{outline:none;border-color:var(--accent)}
+.err{min-height:22px;margin:14px 0 0;font-size:14px;color:var(--danger)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px}
+.btn{border:0;border-radius:999px;padding:14px 26px;font-weight:500;font-size:16px;cursor:pointer;background:var(--ink);color:var(--bg);transition:opacity .15s}
+.btn:hover{opacity:.88}
+.link{background:none;border:0;padding:12px 4px;color:var(--muted);cursor:pointer;font-size:15px}
+.link:hover{color:var(--ink)}
+.hide{visibility:hidden}
+.kick{font-size:13px;color:var(--accent);font-weight:500;letter-spacing:.04em;text-transform:uppercase;margin:0 0 12px}
+.why{color:var(--muted);font-size:15px;margin:0 0 28px}
+.plan{background:var(--surface);border:1px solid var(--accent);border-radius:16px;padding:26px 24px;margin:0 0 22px}
+.plan h2{font-family:var(--display);font-weight:400;font-size:38px;line-height:1.05;margin:0 0 6px}
+.price{color:var(--muted);font-size:15px;margin:0 0 20px}
+.plan ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.plan li{display:flex;gap:12px;align-items:flex-start;font-size:15.5px}
+.plan li::before{content:"";flex:none;width:7px;height:7px;margin-top:9px;border-radius:50%;background:var(--accent)}
+.fine{font-size:13px;color:var(--muted);margin:18px 0 0}
+.av{margin:0 0 28px}
+.av h3{font-size:13px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.row span:last-child{color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.cta{display:block;text-align:center;text-decoration:none;border-radius:999px;padding:16px 26px;font-weight:500;background:var(--accent);color:var(--on-accent)}
+.cta:hover{opacity:.92}
+.again{display:block;margin:14px auto 0}
+footer{font-size:12.5px;color:var(--muted);text-align:center}
+.badge{display:inline-block;font-size:12.5px;font-weight:500;padding:5px 12px;border-radius:999px;background:var(--accent-soft);color:var(--accent);margin:0 0 14px}
+.prices{margin:0 0 20px;display:flex;flex-direction:column;gap:2px}
+.pr{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.pr s,.row s,.meta s{color:var(--muted);text-decoration-thickness:1px}
+.pr s{font-size:15px}
+.pr b{font-family:var(--display);font-weight:400;font-size:34px;line-height:1.15}
+.pr small{color:var(--muted);font-size:14px}
+.chk .dot{border-radius:5px}
+.chk .dot::after{border-radius:2px}
+.opt .nm{flex:1}
+.opt .meta{text-align:right;font-size:14px;color:var(--muted)}
+.opt .meta s{display:block;font-size:12.5px}
+.opt .meta b{display:block;color:var(--ink);font-weight:500}
+.tot{border-top:1px solid var(--line);padding:18px 0 0;margin:0 0 22px;display:flex;flex-direction:column;gap:6px}
+.tot div{display:flex;justify-content:space-between;font-size:15.5px}
+.tot b{font-weight:500;font-variant-numeric:tabular-nums}
+.row span:last-child{white-space:normal;text-align:right}
+.row s{margin-right:8px}
+.cat{font-size:12.5px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:22px 0 8px}
+.det{margin:32px 0 0;border-top:1px solid var(--line);padding-top:14px}
+.det summary{cursor:pointer;font-size:15px;color:var(--muted);padding:6px 0}
+.det summary:hover{color:var(--ink)}
+.det .cat{margin-top:18px}
+</style>
+<div class="wrap">
+<div class="top"><span class="brand">WebStudio Hub</span><span id="tag">Plano digital sob medida</span></div>
+<main>
+<section id="wiz" aria-live="polite">
+<div class="prog" aria-hidden="true"><i id="bar"></i></div>
+<div id="stage"></div>
+</section>
+<section id="res" hidden></section>
+</main>
+<footer>Sem compromisso. Você só conversa com a gente se quiser.</footer>
+</div>
+<script>
+var CONFIG={
+whatsapp:"5522992286480",
+promo:"Promoção de fim de ano até 10 de janeiro",
+desc:0.15,
+planos:{
+v:{n:"Vitrine",u:0,du:0,m:347,dm:497,parc:"",i:["Perfil do Google completo e organizado","Gestão das suas avaliações","Presença para aparecer nas respostas do ChatGPT e do Gemini","Relatório mensal simples"]},
+a:{n:"Presença",u:997,du:1497,m:397,dm:547,parc:"em até 6x",i:["Tudo do plano Vitrine","Site simples e profissional","Hospedagem e manutenção do site","Botão de WhatsApp e mapa da empresa"]},
+c:{n:"Completo",u:1997,du:2997,m:497,dm:697,parc:"em até 10x",i:["Tudo do plano Presença","Chatbot de WhatsApp","Atendimento automático 24 horas","Ferramentas e ajustes do chatbot incluídos"]}
+},
+cats:["Páginas","Marketing","Automação","Design"],
+catalogo:[
+{id:"perfil",c:"Páginas",n:"Perfil do Google completo",u:197,du:297,m:0,dm:0,para:[]},
+{id:"site",c:"Páginas",n:"Site simples",u:1197,du:1797,m:0,dm:0,para:["v"]},
+{id:"manut",c:"Páginas",n:"Manutenção do site",u:0,du:0,m:47,dm:67,para:[]},
+{id:"lagenda",c:"Páginas",n:"Landing page de agendamento",u:497,du:797,m:0,dm:0,para:["v","a","c"]},
+{id:"lorc",c:"Páginas",n:"Landing page de orçamento",u:397,du:597,m:0,dm:0,para:["v","a","c"]},
+{id:"cardapio",c:"Páginas",n:"Cardápio ou catálogo digital",u:297,du:497,m:0,dm:0,para:["v","a","c"]},
+{id:"bio",c:"Páginas",n:"Link na bio do Instagram",u:97,du:197,m:0,dm:0,para:["v","a","c"]},
+{id:"aval",c:"Marketing",n:"Gestão de avaliações",u:0,du:0,m:197,dm:297,para:[]},
+{id:"ads",c:"Marketing",n:"Gestão de Google Ads",u:0,du:0,m:610,dm:790,para:["v","a","c"]},
+{id:"seo",c:"Marketing",n:"SEO local",u:0,du:0,m:297,dm:447,para:["v","a","c"]},
+{id:"insta",c:"Marketing",n:"Gestão de Instagram",u:0,du:0,m:497,dm:697,para:["v","a","c"]},
+{id:"artes",c:"Marketing",n:"8 artes por mês para redes",u:0,du:0,m:197,dm:297,para:["v","a","c"]},
+{id:"bot",c:"Automação",n:"Chatbot de WhatsApp",u:697,du:997,m:97,dm:147,para:["v","a"]},
+{id:"lembrete",c:"Automação",n:"Lembretes e confirmação de agenda",u:297,du:497,m:47,dm:67,para:["v","a","c"]},
+{id:"pix",c:"Automação",n:"Pagamento por Pix e cartão",u:397,du:597,m:0,dm:0,para:["v","a","c"]},
+{id:"msgs",c:"Automação",n:"Envio automático de mensagens",u:297,du:497,m:47,dm:67,para:["v","a","c"]},
+{id:"logo",c:"Design",n:"Logo e identidade visual",u:397,du:697,m:0,dm:0,para:["v","a","c"]}
+],
+orcamento:["Aplicativo","Sistema ou painel","Loja virtual"]
+};
+var S=[
+{k:"nome",t:"Qual o nome da sua empresa?",s:"Para montar o plano com o nome do seu negócio.",tipo:"text",ph:"Ex.: Padaria do Zé"},
+{k:"ramo",t:"Qual o ramo do seu negócio?",tipo:"radio",o:[["Alimentação"],["Beleza e estética"],["Serviços e reparos"],["Loja"],["Turismo e hospedagem"],["Outro"]]},
+{k:"site",t:"Você tem site?",tipo:"radio",o:[["Não tenho",0],["Tenho, mas está velho ou ruim",1],["Tenho e está bom",2]]},
+{k:"goog",t:"Como está o seu perfil no Google?",s:"É o cartão do seu negócio que aparece no Maps.",tipo:"radio",o:[["Não tenho",0],["Tenho, mas está incompleto",1],["Tenho e está completo",2]]},
+{k:"aval",t:"Como estão as suas avaliações no Google?",tipo:"radio",o:[["Poucas ou com nota baixa",0],["Estão boas",1]]},
+{k:"zap",t:"Você perde clientes por demorar a responder no WhatsApp?",tipo:"radio",o:[["Sim, isso acontece",1],["Não, respondo rápido",0]]},
+{k:"inv",t:"Quanto você pode investir por mês?",s:"Só para indicar o plano certo. Sem compromisso.",tipo:"radio",o:[["Até R$ 400",0],["Até R$ 800",1],["Mais de R$ 800",2]]}
+];
+var A={},i=0,done=false;
+var stage=document.getElementById("stage");
+function save(){var h=window.claude&&window.claude.hot;if(h&&h.snapshot)h.snapshot(function(){return{A:A,i:i,done:done}})}
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function draw(){
+var q=S[i];
+stage.innerHTML="";
+var box=el("div","step");
+box.appendChild(el("p","count","Pergunta "+(i+1)+" de "+S.length));
+box.appendChild(el("h1","q",q.t));
+if(q.s)box.appendChild(el("p","sub",q.s));
+var err=el("p","err","");err.setAttribute("aria-live","polite");
+if(q.tipo==="text"){
+var f=el("div","field");var inp=document.createElement("input");
+inp.type="text";inp.id="nome";inp.placeholder=q.ph;inp.value=A[q.k]||"";inp.autocomplete="organization";inp.setAttribute("aria-label",q.t);
+inp.oninput=function(){A[q.k]=inp.value;err.textContent="";save()};
+inp.onkeydown=function(e){if(e.key==="Enter")next()};
+f.appendChild(inp);box.appendChild(f);
+}else{
+var g=el("div","opts");g.setAttribute("role","radiogroup");g.setAttribute("aria-label",q.t);
+q.o.forEach(function(o,n){
+var b=el("button","opt");b.type="button";b.setAttribute("role","radio");
+b.setAttribute("aria-checked",A[q.k]===n?"true":"false");
+b.appendChild(el("span","dot"));b.appendChild(el("span","",o[0]));
+b.onclick=function(){A[q.k]=n;err.textContent="";[].forEach.call(g.children,function(c,m){c.setAttribute("aria-checked",m===n?"true":"false")});save()};
+g.appendChild(b);
+});
+box.appendChild(g);
+}
+box.appendChild(err);
+var nav=el("div","nav");
+var back=el("button","link","Voltar");back.type="button";
+if(i===0)back.className="link hide";
+back.onclick=function(){if(i>0){i--;draw();save()}};
+var nx=el("button","btn",i===S.length-1?"Ver meu plano":"Avançar");nx.type="button";
+nx.onclick=next;
+nav.appendChild(back);nav.appendChild(nx);box.appendChild(nav);
+stage.appendChild(box);
+document.getElementById("bar").style.width=Math.round(i/S.length*100)+"%";
+if(q.tipo==="text"){var x=document.getElementById("nome");if(x&&!A[q.k])x.focus()}
+function next(){
+var v=A[q.k];
+if(q.tipo==="text"){v=(v||"").trim();A[q.k]=v;if(!v){err.textContent="Digite o nome da empresa para continuar.";return}}
+else if(v===undefined){err.textContent="Escolha uma opção para continuar.";return}
+if(i<S.length-1){i++;draw();save()}else{finish()}
+}
+}
+function pts(k){var q=S.filter(function(x){return x.k===k})[0];return q.o[A[k]][1]}
+function label(k){var q=S.filter(function(x){return x.k===k})[0];return q.o[A[k]][0]}
+function brl(n){return "R$ "+Math.round(n).toLocaleString("pt-BR")}
+function txt(u,m){var a=[];if(u>0)a.push(brl(u));if(m>0)a.push(brl(m)+"/mês");return a.join(" + ")}
+function dsc(n){return Math.round(n*(1-CONFIG.desc))}
+function prices(u,du,m,dm,parc){
+var w=el("div","prices");
+if(u>0){var p=el("div","pr");p.appendChild(el("s","",brl(du)));p.appendChild(el("b","",brl(u)));if(parc)p.appendChild(el("small","",parc));w.appendChild(p)}
+if(m>0){var q=el("div","pr");q.appendChild(el("s","",brl(dm)));q.appendChild(el("b","",brl(m)));q.appendChild(el("small","","por mês"));w.appendChild(q)}
+return w}
+function finish(){
+done=true;save();
+var s=pts("site"),g=pts("goog"),av=pts("aval"),z=pts("zap"),inv=pts("inv");
+var k="v";
+if(s<2&&inv>=1)k="a";
+if(s<2&&z===1&&inv===2)k="c";
+if(s===2&&z===1&&inv>=1)k="c";
+var pl=CONFIG.planos[k],why=[];
+if(g<2)why.push("o perfil do Google pode trazer mais clientes");
+if(av===0)why.push("as avaliações precisam de atenção");
+if(s<2)why.push("falta um site que passe confiança");
+if(z===1)why.push("você perde clientes no WhatsApp");
+var w=why.length?"Pelo que você respondeu, "+why.join(", ")+".":"Seu negócio já está bem, e o foco agora é aparecer para mais gente.";
+document.getElementById("wiz").hidden=true;
+var r=document.getElementById("res");r.hidden=false;r.innerHTML="";
+var box=el("div","step");
+box.appendChild(el("p","kick","Seu plano"));
+box.appendChild(el("h1","q","Plano para "+A.nome));
+box.appendChild(el("p","why",w));
+var card=el("div","plan");
+card.appendChild(el("span","badge",CONFIG.promo));
+card.appendChild(el("h2","",pl.n));
+card.appendChild(prices(pl.u,pl.du,pl.m,pl.dm,pl.parc));
+var ul=document.createElement("ul");pl.i.forEach(function(t){ul.appendChild(el("li","",t))});card.appendChild(ul);
+card.appendChild(el("p","fine","Contrato mínimo de 3 meses. O domínio do site (cerca de R$ 40 por ano) fica em nome da empresa."));
+box.appendChild(card);
+var ex=CONFIG.catalogo.filter(function(e){return e.para.indexOf(k)>=0});
+var sel={},selo={};
+var tot=el("div","tot");tot.setAttribute("aria-live","polite");
+var link=el("a","cta","Quero esse plano, chamar no WhatsApp");link.target="_blank";link.rel="noopener";
+function upd(){
+var tu=pl.u,tm=pl.m,nomes=[],orc=[];
+ex.forEach(function(e){if(sel[e.id]){tu+=dsc(e.u);tm+=dsc(e.m);nomes.push(e.n)}});
+CONFIG.orcamento.forEach(function(o){if(selo[o])orc.push(o)});
+tot.innerHTML="";
+if(tu>0){var d1=el("div");d1.appendChild(el("span","","Pagamento único"));d1.appendChild(el("b","",brl(tu)));tot.appendChild(d1)}
+if(tm>0){var d2=el("div");d2.appendChild(el("span","","Mensalidade"));d2.appendChild(el("b","",brl(tm)));tot.appendChild(d2)}
+var msg="Olá! Fiz o diagnóstico e quero saber mais.\nEmpresa: "+A.nome+"\nRamo: "+label("ramo")+"\nSite: "+label("site")+"\nPerfil no Google: "+label("goog")+"\nAvaliações: "+label("aval")+"\nPerde clientes no WhatsApp: "+label("zap")+"\nInvestimento: "+label("inv")+"\nPlano indicado: "+pl.n+"\nItens adicionais: "+(nomes.length?nomes.join(", "):"nenhum")+(orc.length?"\nQuero orçamento de: "+orc.join(", "):"")+"\nTotal: "+(tu>0?brl(tu)+" único + ":"")+brl(tm)+"/mês";
+link.href="https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent(msg);
+}
+function toggleRow(nome,metaNode,on){
+var b=el("button","opt chk");b.type="button";b.setAttribute("role","checkbox");b.setAttribute("aria-checked","false");
+b.appendChild(el("span","dot"));b.appendChild(el("span","nm",nome));b.appendChild(metaNode);
+b.onclick=function(){var v=b.getAttribute("aria-checked")!=="true";b.setAttribute("aria-checked",v?"true":"false");on(v);upd()};
+return b}
+var sec=el("div","av");
+sec.appendChild(el("h3","","Quer adicionar mais algum item?"));
+sec.appendChild(el("p","fine","Quem adiciona junto com o plano ganha "+Math.round(CONFIG.desc*100)+"% de desconto no item."));
+CONFIG.cats.forEach(function(c){
+var its=ex.filter(function(e){return e.c===c});
+if(!its.length)return;
+sec.appendChild(el("p","cat",c));
+var lst=el("div","opts");
+its.forEach(function(e){
+var meta=el("span","meta");meta.appendChild(el("s","",txt(e.u,e.m)));meta.appendChild(el("b","",txt(dsc(e.u),dsc(e.m))));
+lst.appendChild(toggleRow(e.n,meta,function(v){sel[e.id]=v}));
+});
+sec.appendChild(lst);
+});
+sec.appendChild(el("p","cat","Projetos sob medida"));
+var lo=el("div","opts");
+CONFIG.orcamento.forEach(function(o){
+var meta=el("span","meta");meta.appendChild(el("b","","sob orçamento"));
+lo.appendChild(toggleRow(o,meta,function(v){selo[o]=v}));
+});
+sec.appendChild(lo);
+box.appendChild(sec);
+box.appendChild(tot);
+box.appendChild(link);
+var det=document.createElement("details");det.className="det";
+det.appendChild(el("summary","","Prefere só um serviço? Veja a lista completa"));
+CONFIG.cats.forEach(function(c){
+det.appendChild(el("p","cat",c));
+CONFIG.catalogo.filter(function(e){return e.c===c}).forEach(function(a){
+var row=el("div","row");row.appendChild(el("span","",a.n));
+var rr=el("span","");rr.appendChild(el("s","",txt(a.du,a.dm)));rr.appendChild(document.createTextNode(txt(a.u,a.m)));row.appendChild(rr);det.appendChild(row)});
+});
+box.appendChild(det);
+var again=el("button","link again","Refazer o teste");again.type="button";
+again.onclick=function(){A={};i=0;done=false;r.hidden=true;document.getElementById("wiz").hidden=false;draw();save()};
+box.appendChild(again);
+r.appendChild(box);
+upd();
+document.getElementById("bar").style.width="100%";
+window.scrollTo(0,0);
+}
+function start(d){
+if(d&&d.A){A=d.A;i=Math.min(d.i|0,S.length-1)}
+if(d&&d.done&&A.nome){finish()}else{draw()}
+}
+var h=window.claude&&window.claude.hot;
+if(h&&h.ready)h.ready(start);else start((h&&h.data)||{});
+</script>
+</body>
+</html>
