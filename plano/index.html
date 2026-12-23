@@ -104,6 +104,20 @@ body.fit .sub{margin-bottom:20px}
 @media (max-height:720px){body.fit .q{font-size:27px}body.fit .opt{padding:11px 16px}body.fit .opts{gap:8px}body.fit .count{margin-bottom:8px}}
 @media (max-height:620px){body.fit .q{font-size:23px}body.fit .sub{display:none}body.fit .opt{padding:9px 14px}}
 footer{margin-top:auto}
+
+:root{--red:#d92d20;--red-soft:#fdecea;--on-red:#ffffff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--red:#ff6b61;--red-soft:#3a1816;--on-red:#2a0b08}}
+:root[data-theme="dark"]{--red:#ff6b61;--red-soft:#3a1816;--on-red:#2a0b08}
+.pr s,.row s,.meta s{color:var(--red);text-decoration-color:var(--red);text-decoration-thickness:2px;opacity:.9}
+.pr s{font-size:17px;font-weight:500}
+.pr b{font-size:40px;color:var(--ink)}
+.off{display:inline-block;font-size:12.5px;font-weight:600;padding:3px 9px;border-radius:6px;background:var(--red);color:var(--on-red);letter-spacing:.01em}
+.prices{gap:6px}
+.plan{border-width:2px;padding:24px 22px}
+.badge{background:var(--red-soft);color:var(--red);font-weight:600}
+.meta .off{margin-top:4px}
+.opt .meta b{color:var(--accent);font-weight:600}
+.row s{font-size:13.5px}
 </style>
 <div class="wrap">
 <div class="top"><span class="brand">WebStudio Hub</span><span id="tag">Plano digital sob medida</span></div>
@@ -212,8 +226,8 @@ function txt(u,m){var a=[];if(u>0)a.push(brl(u));if(m>0)a.push(brl(m)+"/mês");r
 function dsc(n){return Math.round(n*(1-CONFIG.desc))}
 function prices(u,du,m,dm,parc){
 var w=el("div","prices");
-if(u>0){var p=el("div","pr");p.appendChild(el("s","",brl(du)));p.appendChild(el("b","",brl(u)));if(parc)p.appendChild(el("small","",parc));w.appendChild(p)}
-if(m>0){var q=el("div","pr");q.appendChild(el("s","",brl(dm)));q.appendChild(el("b","",brl(m)));q.appendChild(el("small","","por mês"));w.appendChild(q)}
+if(u>0){var p=el("div","pr");p.appendChild(el("s","",brl(du)));p.appendChild(el("b","",brl(u)));p.appendChild(el("span","off","-"+Math.round((1-u/du)*100)+"%"));if(parc)p.appendChild(el("small","",parc));w.appendChild(p)}
+if(m>0){var q=el("div","pr");q.appendChild(el("s","",brl(dm)));q.appendChild(el("b","",brl(m)));q.appendChild(el("span","off","-"+Math.round((1-m/dm)*100)+"%"));q.appendChild(el("small","","por mês"));w.appendChild(q)}
 return w}
 function finish(){
 document.body.classList.remove("fit");
